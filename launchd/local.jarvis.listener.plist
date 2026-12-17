@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>local.jarvis.listener</string>
+<key>ProgramArguments</key><array><string>/Users/YOUR_USER/Applications/Jarvis Listener.app/Contents/MacOS/JarvisListener</string></array>
+<key>AssociatedBundleIdentifiers</key><string>local.jarvis.listener</string>
+<key>RunAtLoad</key><true/>
+<key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+<key>ThrottleInterval</key><integer>30</integer>
+<key>ProcessType</key><string>Interactive</string>
+<key>StandardOutPath</key><string>/Users/YOUR_USER/.openjarvis/wake/listener.log</string>
+<key>StandardErrorPath</key><string>/Users/YOUR_USER/.openjarvis/wake/listener.log</string>
+</dict></plist>

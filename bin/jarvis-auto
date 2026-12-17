@@ -1,0 +1,13 @@
+#!/bin/sh
+# Control the "Hey Jarvis" listener that starts at login.
+L="local.jarvis.listener"; P="$HOME/Library/LaunchAgents/$L.plist"; D="gui/$(id -u)"
+case "$1" in
+  on)  launchctl enable "$D/$L"; launchctl bootout "$D/$L" 2>/dev/null; sleep 2
+       : > "$HOME/.openjarvis/wake/listener.log"
+       launchctl bootstrap "$D" "$P" && echo "Jarvis is on, and will start when you log in. Give it about 30 seconds to load." ;;
+  off) launchctl bootout "$D/$L" 2>/dev/null; launchctl disable "$D/$L"
+       echo "Jarvis is off, and will not start when you log in." ;;
+  status) if launchctl print "$D/$L" 2>/dev/null | grep -q "state = running"; then echo "Jarvis is running."; else echo "Jarvis is not running."; fi
+       tail -n 5 "$HOME/.openjarvis/wake/listener.log" 2>/dev/null ;;
+  *) echo "Usage: jarvis-auto on | off | status"; exit 2 ;;
+esac

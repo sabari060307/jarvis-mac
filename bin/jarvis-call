@@ -1,0 +1,3 @@
+#!/bin/sh
+# Call Jarvis without speaking, the same as pressing Control+Option+J.
+pkill -USR1 -f 'wake/jarvis_wake.py' && echo "Jarvis is listening." || { echo "Jarvis is not running. Turn it on with: jarvis-auto on"; exit 1; }

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+listener.log
+listener.lock
+jarvis-overlay
+*.before-*
+.DS_Store
